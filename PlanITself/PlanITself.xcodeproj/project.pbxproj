@@ -6,10 +6,6 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		58F1FC2E2CA75D3F002CB6A1 /* DetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58F1FC2D2CA75D3F002CB6A1 /* DetailView.swift */; };
-/* End PBXBuildFile section */
-
 /* Begin PBXContainerItemProxy section */
 		587E0E362CA5D10E006A1A69 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -31,7 +27,6 @@
 		587E0E202CA5D10C006A1A69 /* PlanITself.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PlanITself.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		587E0E352CA5D10E006A1A69 /* PlanITselfTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PlanITselfTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		587E0E3F2CA5D10E006A1A69 /* PlanITselfUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PlanITselfUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		58F1FC2D2CA75D3F002CB6A1 /* DetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -80,7 +75,6 @@
 		587E0E172CA5D10C006A1A69 = {
 			isa = PBXGroup;
 			children = (
-				58F1FC2D2CA75D3F002CB6A1 /* DetailView.swift */,
 				587E0E222CA5D10C006A1A69 /* PlanITself */,
 				587E0E382CA5D10E006A1A69 /* PlanITselfTests */,
 				587E0E422CA5D10E006A1A69 /* PlanITselfUITests */,
@@ -242,7 +236,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				58F1FC2E2CA75D3F002CB6A1 /* DetailView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

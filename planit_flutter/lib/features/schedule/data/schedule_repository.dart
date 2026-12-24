@@ -6,7 +6,7 @@ class ScheduleRepository {
   final DatabaseHelper _dbHelper;
 
   ScheduleRepository([DatabaseHelper? dbHelper])
-      : _dbHelper = dbHelper ?? DatabaseHelper.instance;
+    : _dbHelper = dbHelper ?? DatabaseHelper.instance;
 
   Future<List<ScheduleItem>> getAllItems() async {
     final db = await _dbHelper.database;

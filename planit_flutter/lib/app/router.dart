@@ -7,10 +7,7 @@ import '../features/schedule/presentation/schedule_list_screen.dart';
 final router = GoRouter(
   initialLocation: '/',
   routes: [
-    GoRoute(
-      path: '/',
-      builder: (context, state) => const ScheduleListScreen(),
-    ),
+    GoRoute(path: '/', builder: (context, state) => const ScheduleListScreen()),
     GoRoute(
       path: '/detail/:id',
       builder: (context, state) {

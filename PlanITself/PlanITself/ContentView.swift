@@ -26,43 +26,14 @@ struct ContentView: View {
         NavigationView {
             Group {
                 if items.isEmpty {
-                    VStack(spacing: 16) {
-                        Image(systemName: "calendar.badge.plus")
-                            .font(.system(size: 56))
-                            .foregroundStyle(.secondary)
-                        Text("일정이 없습니다")
-                            .font(.title2)
-                            .foregroundStyle(.secondary)
-                        Text("+ 버튼을 눌러 새 일정을 추가하세요")
-                            .font(.subheadline)
-                            .foregroundStyle(.tertiary)
-                    }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    EmptyScheduleView()
                 } else {
                     List {
                         ForEach(groupedItems, id: \.0) { sectionTitle, sectionItems in
                             Section(header: Text(sectionTitle)) {
                                 ForEach(sectionItems, id: \.self) { item in
                                     NavigationLink(destination: DetailView(item: item)) {
-                                        VStack(alignment: .leading) {
-                                            if let title = item.title {
-                                                Text(title)
-                                                    .font(.headline)
-                                            }
-
-                                            if let timestamp = item.timestamp {
-                                                Text(timestamp, formatter: timeFormatter)
-                                                    .font(.subheadline)
-                                                    .foregroundStyle(.secondary)
-                                            }
-
-                                            if let description = item.descriptionText, !description.isEmpty {
-                                                Text(description)
-                                                    .font(.body)
-                                                    .foregroundStyle(.secondary)
-                                                    .lineLimit(2)
-                                            }
-                                        }
+                                        ScheduleRow(item: item)
                                     }
                                 }
                                 .onDelete { offsets in
@@ -96,6 +67,49 @@ struct ContentView: View {
             } catch {
                 let nsError = error as NSError
                 fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
+            }
+        }
+    }
+}
+
+private struct EmptyScheduleView: View {
+    var body: some View {
+        VStack(spacing: 16) {
+            Image(systemName: "calendar.badge.plus")
+                .font(.system(size: 56))
+                .foregroundStyle(.secondary)
+            Text("일정이 없습니다")
+                .font(.title2)
+                .foregroundStyle(.secondary)
+            Text("+ 버튼을 눌러 새 일정을 추가하세요")
+                .font(.subheadline)
+                .foregroundStyle(.tertiary)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
+private struct ScheduleRow: View {
+    @ObservedObject var item: MyItem
+
+    var body: some View {
+        VStack(alignment: .leading) {
+            if let title = item.title {
+                Text(title)
+                    .font(.headline)
+            }
+
+            if let timestamp = item.timestamp {
+                Text(timestamp, formatter: timeFormatter)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+
+            if let description = item.descriptionText, !description.isEmpty {
+                Text(description)
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
             }
         }
     }

@@ -15,6 +15,8 @@ class ScheduleItem {
     this.durationMinutes = 60,
   });
 
+  DateTime get endTime => timestamp.add(Duration(minutes: durationMinutes));
+
   ScheduleItem copyWith({
     int? id,
     String? title,

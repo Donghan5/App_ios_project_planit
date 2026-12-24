@@ -10,14 +10,15 @@ struct AddScheduleView: View {
 
     var editingItem: MyItem?
 
-    var isEditing: Bool { editingItem != nil }
+    private var isEditing: Bool { editingItem != nil }
+    private var trimmedTitle: String { title.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     var body: some View {
         Form {
             Section {
                 TextField("제목", text: $title)
             } footer: {
-                if title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                if trimmedTitle.isEmpty {
                     Text("제목을 입력해주세요")
                         .foregroundColor(.red)
                         .font(.caption)
@@ -48,7 +49,7 @@ struct AddScheduleView: View {
                 Text(isEditing ? "수정 완료" : "일정 추가")
                     .frame(maxWidth: .infinity)
             }
-            .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            .disabled(trimmedTitle.isEmpty)
         }
         .navigationTitle(isEditing ? "일정 수정" : "일정 추가")
         .onAppear {
@@ -64,7 +65,7 @@ struct AddScheduleView: View {
     private func saveSchedule() {
         let item = editingItem ?? MyItem(context: viewContext)
         item.timestamp = date
-        item.title = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        item.title = trimmedTitle
         item.descriptionText = description
 
         do {

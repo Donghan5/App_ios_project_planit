@@ -21,9 +21,7 @@ abstract final class Strings {
   // Detail
   static const editButton = '수정';
   static const datePrefix = '날짜: ';
-
-  // Section header fallback
-  static const noDate = '날짜 없음';
+  static const itemNotFound = '일정을 찾을 수 없습니다';
 
   // Delete
   static const deleteLabel = '삭제';
@@ -31,6 +29,7 @@ abstract final class Strings {
   // Swipe & undo
   static const markDoneLabel = '완료';
   static const undoDoneMessage = '완료로 표시했습니다';
+  static const undoNotDoneMessage = '완료 표시를 취소했습니다';
   static const undoDeleteMessage = '일정이 삭제되었습니다';
   static const undoButton = '실행 취소';
 
